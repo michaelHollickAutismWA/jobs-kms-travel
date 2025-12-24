@@ -1,0 +1,8 @@
+select Id, sked__Job__c, sked__Resource__r.Name, sked__Start__c,  
+sked__Job__r.sked_Pay_Km_s_to_Appointment__c, sked__Job__r.sked_Pay_Km_s_with_Clients__c, 
+skedhealthcare__Actual_Distance_Traveled_KM__c, skedhealthcare__Total_Km_Travelled_with_Client__c
+	from sked__Job_Allocation__c where 
+sked__Start__c >= 2025-12-01T00:00:00.000+08:00 and sked__Start__c < 2025-12-15T00:00:00.000+08:00 
+and sked__Status__c = 'Complete' and ( skedhealthcare__Actual_Distance_Traveled_KM__c > 0 or skedhealthcare__Total_Km_Travelled_with_Client__c > 0 )
+and sked__Job__r.sked_type_of_service__c <> 'Shared Living' and sked__Resource__r.Name = 'Rebecca Atherton'
+order by sked__Start__c 
